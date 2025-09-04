@@ -1,0 +1,130 @@
+/* ======== ESTILOS GLOBALES Y VARIABLES ======== */
+:root {
+    --bg-dark: #1f2023;
+    --bg-light: #2c2f33;
+    --primary-color: #00aaff;
+    --secondary-color: #00e676;
+    --text-light: #ffffff;
+    --text-muted: #aab8c2;
+    --card-shadow: rgba(0, 0, 0, 0.4);
+    --border-color: #4a4d53;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ======== CONTENEDOR PRINCIPAL DEL FORMULARIO ======== */
+.contact-container {
+    width: 100%;
+    max-width: 600px; /* Ancho máximo del formulario */
+}
+
+.contact-form-wrapper {
+    background-color: var(--bg-light);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--card-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    color: var(--text-light);
+}
+
+.form-header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* ======== GRUPOS DE FORMULARIO (LABEL + INPUT) ======== */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+/* ======== ESTILOS PARA INPUTS Y TEXTAREA ======== */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Quitamos el borde por defecto en el focus para personalizarlo */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.3); /* Un resplandor sutil */
+}
+
+/* Placeholder styles */
+input::placeholder,
+textarea::placeholder {
+    color: #6c757d;
+}
+
+/* Para que el textarea no pueda ser redimensionado horizontalmente */
+textarea {
+    resize: vertical;
+}
+
+/* ======== BOTÓN DE ENVÍO ======== */
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #0099e6;
+    transform: translateY(-3px);
+}
+
+/* ======== RESPONSIVIDAD ======== */
+@media (max-width: 768px) {
+    .contact-form-wrapper {
+        padding: 25px;
+    }
+    .form-header h2 {
+        font-size: 2rem;
+    }
+}
