@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Proyecto{% endblock %}</title>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>SimpleCuenta - Tu Futuro Financiero, Simplificado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{% static 'css/styleLanding.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
+
+    {% block extra_head %}{% endblock %}
+</head>
+<div class="body-vanguardista">
+    <header class="header-vanguardista">
+        <button class="nav-toggle" aria-controls="main-menu" aria-expanded="false">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </button>
+
+         <nav class="nav-menu" id="main-menu">
+        <ul>
+                <li><a href="{% url 'inicio:inicio' %}">Nuestros proyectos</a></li>
+                <li><a href="{% url 'app2:app2' %}">Nuestro equipo</a></li>
+                <li><a href="{% url 'app3:app3' %}">Contáctanos</a></li>
+            </li>
+        </ul>
+    </header>
+</div>
+   
+    </nav>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% block footer %}
+    <footer>
+        <p>&copy; FehuDeveloperTeam 2025, Todos los derechos reservados. Vive la fuerza del éxito.</p>
+    </footer>
+    {% endblock %}
+    {% block extra_scripts %}
+    <script src="{% static 'js/scriptBase.js' %}"></script>
+    {% endblock %}
+</body>
+</html>

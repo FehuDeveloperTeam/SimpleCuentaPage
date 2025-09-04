@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-color-start: #1f2023;
+    --bg-color-end: #3a3d44;
+    --card-bg-color: #2c2f33;
+    --text-color: #ffffff;
+    --primary-color: #00aaff;
+    --shadow-light: rgba(255, 255, 255, 0.05);
+    --shadow-dark: rgba(0, 0, 0, 0.5);
+    --card-border-radius: 20px;
+    --transition-speed: 0.3s;
+}
+
+.header-vanguardista {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 20px 5px;
+            z-index: 2000;
+        }
+
+ .nav-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 15px;
+            position: absolute;
+            z-index: 1001; 
+        }
+
+        .nav-toggle .bar {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: #b1afaf;
+            margin: 6px 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .nav-toggle.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active .bar:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .nav-toggle.active .bar:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        .nav-menu {
+            position: fixed;
+            z-index: 1500;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(100, 100, 100, 0.733);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        .nav-menu.visible {
+            transform: translateX(0);
+        }
+
+        .nav-menu li {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .nav-menu a {
+            font-family: 'Unica One', sans-serif;
+            font-size: 3rem;
+            text-decoration: none;
+            color: #c4c3c3;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #302f2f; 
+        }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color-start), var(--bg-color-end));
+    color: var(--text-color);
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.main-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.main-header h3 {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--primary-color);
+}
+
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.team-member-card {
+    background-color: transparent; /* El fondo ahora lo tendrán las caras */
+    width: 300px;
+    height: 400px;
+    perspective: 1000px; /* Esencial para el efecto de rotación 3D */
+    border-radius: var(--card-border-radius);
+    box-shadow: none; /* Quitamos la sombra del contenedor principal */
+}
+
+/* Contenedor interno que realizará la animación de giro. */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s; /* Duración de la animación de giro */
+    transform-style: preserve-3d;
+}
+
+/* Cuando pasamos el mouse sobre la tarjeta, el contenedor interno gira. */
+.team-member-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Estilos comunes para ambas caras de la tarjeta (frontal y trasera). */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Para que la cara trasera no se vea al inicio */
+    backface-visibility: hidden;
+    
+    /* Reaplicamos los estilos neumórficos que ya tenías */
+    background-color: var(--card-bg-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* La cara trasera necesita estar girada 180 grados desde el principio. */
+.card-back {
+    transform: rotateY(180deg);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card-back h3 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.card-back .member-bio {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #c0c0c0;
+}
+
+/* Estilos para los elementos de la cara frontal (los que ya tenías). */
+.member-image {
+    margin-bottom: 20px;
+}
+
+.member-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 20px var(--primary-color);
+    object-fit: cover;
+}
+
+.member-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 10px 0 5px;
+}
+
+.member-role {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    color: var(--text-color);
+    font-size: 1.4rem;
+    margin: 0 12px;
+    transition: color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* Media Query para responsividad */
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 2.5rem;
+    }
+    .team-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.contenedor-imagen {
+            
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+        }
+
+        .img-responsiva {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+.team-introduction {
+    width: 100%;
+    max-width: 1100px; /* Ancho máximo para legibilidad */
+    margin-top: 60px; /* Espacio después de las tarjetas de perfil */
+    padding: 40px;
+    text-align: center;
+    background-color: var(--card-bg-color); /* Usamos el mismo fondo de las tarjetas */
+    border-radius: var(--card-border-radius);
+    box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Borde sutil para definir la forma */
+}
+
+/* Título principal de la sección */
+.team-introduction h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+/* Párrafo de la misión del equipo */
+.team-mission-statement {
+    font-size: 1.2rem;
+    color: #aab8c2; /* Un gris claro para diferenciarlo del texto principal */
+    max-width: 800px;
+    margin: 0 auto 40px auto; /* Centrado y con espacio inferior */
+}
+
+/* Contenedor para los perfiles individuales */
+.team-profiles-container {
+    display: flex;
+    justify-content: space-around; /* Distribuye el espacio entre los perfiles */
+    flex-wrap: wrap; /* Permite que los elementos pasen a la siguiente línea en pantallas pequeñas */
+    gap: 30px; /* Espacio entre los perfiles */
+    margin-bottom: 40px;
+}
+
+/* Estilo para cada perfil individual */
+.team-member-profile {
+    flex: 1; /* Permite que los perfiles crezcan y ocupen el espacio disponible */
+    min-width: 280px; /* Ancho mínimo antes de que se rompa la línea */
+    padding: 25px;
+    text-align: left; /* Alineación a la izquierda para mejor lectura */
+    background-color: var(--bg-color-start); /* Un fondo ligeramente más oscuro para contraste */
+    border-radius: 15px;
+    border: 1px solid var(--primary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-profile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Nombre y rol del miembro del equipo */
+.team-member-profile h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color); /* Usamos el color de acento para los roles */
+    margin-bottom: 15px;
+}
+
+/* Descripción de cada miembro */
+.team-member-profile p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #c0c0c0; /* Un gris más suave para el texto del párrafo */
+}
+
+/* Sección de la propuesta de valor y proyecto actual */
+.team-value-proposition {
+    text-align: left;
+    margin-bottom: 30px;
+    padding: 30px;
+    background-color: rgba(0, 0, 0, 0.2); /* Fondo sutil para destacar la sección */
+    border-radius: 15px;
+}
+
+.team-value-proposition p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Eslogan final del equipo */
+.team-slogan {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-top: 1px solid var(--primary-color); /* Línea superior para separar y dar énfasis */
+    padding-top: 30px;
+    margin-top: 40px;
+}
+
+/* Palabras en negrita (strong) para que resalten más */
+strong {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* --- Responsividad para la nueva sección --- */
+@media (max-width: 992px) {
+    .team-introduction h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-introduction {
+        padding: 25px;
+    }
+    
+    /* Los perfiles se apilarán verticalmente */
+    .team-profiles-container {
+        flex-direction: column;
+    }
+}
+.color-reveal-container {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden; /* Para que el overlay no se salga */
+    border-radius: 15px; /* Opcional */
+}
+
+.color-reveal-container img {
+    display: block;
+    width: 100%;
+    transition: transform 1s ease;
+}
+
+/* El overlay de color (opcional, pero mejora el efecto) */
+.color-reveal-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-color); /* Usa tu color primario */
+    opacity: 0.5; /* Ajusta la opacidad */
+    mix-blend-mode: multiply; /* Mezcla el color con la imagen */
+    transition: opacity 0.6s ease;
+}
+
+/* Efecto inicial en la imagen */
+.color-reveal-container img {
+    filter: grayscale(100%); /* La imagen empieza en blanco y negro */
+    display: block;
+    width: 100%;
+    transition: transform 0.6s ease-out, filter 0.6s ease-out;
+}
+
+/* Efectos al pasar el mouse */
+.color-reveal-container:hover img {
+    filter: grayscale(0%); /* Se revela el color */
+    transform: scale(1.05); /* Ligero zoom para más impacto */
+   
+}
+
+.color-reveal-container:hover::before {
+    
+ 
+    opacity: 0; /* El overlay de color desaparece */
+    
+}

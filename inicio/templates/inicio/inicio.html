@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Nuestros proyectos - FDT{% endblock %}
+
+{% block content %}
+{% load static %}
+
+     <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Tu Futuro Financiero, Simplificado.</h1>
+            <p class="hero-subtitle">SimpleCuenta es la app que ordena tus finanzas con Inteligencia Artificial. Conecta tus cuentas, define tus metas y recibe un plan a tu medida para alcanzarlas.</p>
+            <a href="#pricing" class="cta-button">Descarga la App Gratis</a>
+            <p class="availability">Disponible en iOS y Android</p>
+        </div>
+        <div class="hero-image">
+            <img src="{% static 'images/04.png' %}" alt="Mockup de la app SimpleCuenta en un smartphone">
+        </div>
+    </header>
+
+    <main>
+        <section class="problem-solution">
+            <h2 class="section-title">¿Sientes que tu dinero se desvanece? No estás solo.</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Desorden Financiero</h3>
+                    <p>Múltiples cuentas y tarjetas hacen imposible saber a dónde va tu dinero cada mes.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Metas Lejanas</h3>
+                    <p>Sueñas con un gran viaje o la entrada de tu casa, pero parecen objetivos inalcanzables.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Inversión Compleja</h3>
+                    <p>Quieres que tu dinero crezca, pero el mundo de las inversiones parece intimidante y riesgoso.</p>
+                </div>
+            </div>
+            <h2 class="section-title solution">Nosotros te damos el mapa. Tú tomas el control.</h2>
+        </section>
+
+        <section class="how-it-works">
+            <div class="step">
+                <div class="step-text">
+                    <h3>1. Visualiza tu Panorama Completo</h3>
+                    <p>Conecta tus cuentas bancarias y tarjetas de forma segura en segundos. SimpleCuenta unifica y categoriza tus transacciones automáticamente.</p>
+                </div>
+                <div class="step-image">
+                    <img src="https://i.imgur.com/r33fG3w.png" alt="Dashboard financiero">
+                </div>
+            </div>
+            <div class="step reverse">
+                <div class="step-text">
+                    <h3>2. Establece tus Metas, Grandes o Pequeñas</h3>
+                    <p>Dinos qué quieres lograr. ¿Comprar un auto nuevo? ¿Crear un fondo de emergencia? ¿Jubilarte cómodamente? Define tu objetivo y el monto.</p>
+                </div>
+                 <div class="step-image">
+                    <img src="https://i.imgur.com/gK9pA7p.png" alt="Establecer metas financieras">
+                </div>
+            </div>
+             <div class="step">
+                <div class="step-text">
+                    <h3>3. Recibe tu Plan Inteligente</h3>
+                    <p>Nuestra IA analiza tus ingresos y patrones de gasto para generar un presupuesto dinámico y realista. Te mostraremos exactamente cómo y cuándo lo lograrás.</p>
+                </div>
+                 <div class="step-image">
+                    <img src="https://i.imgur.com/C3k3E0v.png" alt="Plan financiero inteligente">
+                </div>
+            </div>
+        </section>
+
+        <section class="premium-ai">
+            <h2 class="section-title">SimpleCuenta Premium: Tu Asesor Financiero Personal</h2>
+            <p class="section-subtitle">Nuestra versión gratuita te ayuda a organizarte. La versión Premium te ayuda a construir tu futuro.</p>
+            <div class="premium-features-grid">
+                <div class="premium-feature">
+                    <h4>Análisis Predictivo</h4>
+                    <p>Nuestra IA predice tus gastos recurrentes y te alerta sobre posibles déficits para que siempre estés un paso adelante.</p>
+                </div>
+                <div class="premium-feature">
+                    <h4>Optimizador de Ahorro</h4>
+                    <p>El sistema identifica "fugas" de dinero y te sugiere recortes inteligentes que acelerarán tus metas sin afectar tu calidad de vida.</p>
+                </div>
+                <div class="premium-feature">
+                    <h4>Planes de Meta Dinámicos</h4>
+                    <p>¿Recibiste un bono? Tu plan se reajusta automáticamente, recalculando la línea de tiempo hacia tus objetivos.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="pricing" class="pricing-section">
+            <h2 class="section-title">Elige el Plan Perfecto para Ti</h2>
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <h3>SimpleCuenta</h3>
+                    <p class="price">Gratis</p>
+                    <ul>
+                        <li>✓ Presupuesto del Hogar</li>
+                        <li>✓ Conexión de Cuentas Ilimitada</li>
+                        <li>✓ Módulos de Finanzas Básicas</li>
+                        <li>✓ Categorización Automática</li>
+                        <li>✓ Soporte por Email</li>
+                    </ul>
+                    <a href="#" class="cta-button secondary">Empieza a Ordenarte</a>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="featured-badge">Recomendado</span>
+                    <h3>SimpleCuenta Premium 💎</h3>
+                    <p class="price">Desde $4.990 CLP/mes</p>
+                    <ul>
+                        <li>✓ Todo lo de la versión gratuita, y además:</li>
+                        <li><strong>✓ Planificador de Metas con IA</strong></li>
+                        <li><strong>✓ Análisis Predictivo y Optimizador</strong></li>
+                        <li><strong>✓ Planes de Meta Dinámicos</strong></li>
+                        <li><strong>✓ Acceso a Módulos de Inversión</strong></li>
+                    </ul>
+                    <a href="#" class="cta-button">Desbloquea tu Potencial</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+   
+    
+{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/styleLanding.css' %}">
+{% endblock %}
